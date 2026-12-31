@@ -1,0 +1,72 @@
+{
+  "_note": "Single source of truth for the phone. tools/budget.py checks it, cad/phone.py draws it. basis: sourced = published figure, package = BriansBonerCores docs, choice = a design decision, estimate = engineering estimate that needs a measurement.",
+  "body": {
+    "width_mm": 82.0, "height_mm": 172.0, "thickness_mm": 11.0, "corner_radius_mm": 11.0,
+    "wall_mm": 3.0, "density_frame_g_cm3": 2.70, "frame_solid_fraction": 0.75, "basis": "choice"
+  },
+  "display": {
+    "diagonal_in": 7.2, "px_w": 1440, "px_h": 3120, "refresh_hz": 120,
+    "power_mw": {"off": 0, "indoor": 900, "outdoor": 2200}, "basis": "estimate"
+  },
+  "stack_mm": {
+    "_note": "through the compute board, front to back",
+    "cover_glass_and_panel": 1.60,
+    "midframe_and_vapor_chamber": 0.80,
+    "gap_front": 0.15,
+    "memory_on_package": 0.65,
+    "die_package": 1.00,
+    "board": 0.80,
+    "tallest_back_part_modem": 2.75,
+    "gap_back": 0.25,
+    "back_cover": 0.90
+  },
+  "parts": {
+    "_note": "x, y = lower-left corner inside the body, seen from the front, mm from the bottom-left of the outline. layer: front = display side of the board, back = back-cover side, full = whole depth",
+    "battery":        {"x": 5.0,  "y": 11.0,  "w": 72.0, "h": 57.0, "t": 7.50, "layer": "full"},
+    "board":          {"x": 5.0,  "y": 70.0,  "w": 72.0, "h": 86.0, "t": 0.80, "layer": "board"},
+    "die_cpu":        {"x": 6.0,  "y": 72.0,  "w": 34.0, "h": 41.0, "t": 1.65, "layer": "front"},
+    "die_arch":       {"x": 42.0, "y": 72.0,  "w": 34.0, "h": 41.0, "t": 1.65, "layer": "front"},
+    "die_agi":        {"x": 6.0,  "y": 114.0, "w": 34.0, "h": 41.0, "t": 1.65, "layer": "front"},
+    "die_super":      {"x": 42.0, "y": 114.0, "w": 34.0, "h": 41.0, "t": 1.65, "layer": "front"},
+    "modem":          {"x": 6.0,  "y": 111.0, "w": 41.0, "h": 44.0, "t": 2.75, "layer": "back"},
+    "drive_cpu":      {"x": 6.0,  "y": 72.0,  "w": 16.0, "h": 20.0, "t": 1.50, "layer": "back"},
+    "drive_arch":     {"x": 24.0, "y": 72.0,  "w": 16.0, "h": 20.0, "t": 1.50, "layer": "back"},
+    "drive_agi":      {"x": 42.0, "y": 72.0,  "w": 16.0, "h": 20.0, "t": 1.50, "layer": "back"},
+    "drive_super":    {"x": 60.0, "y": 72.0,  "w": 16.0, "h": 20.0, "t": 1.50, "layer": "back"},
+    "io_hub":         {"x": 6.0,  "y": 94.0,  "w": 15.0, "h": 15.0, "t": 1.20, "layer": "back"},
+    "power":          {"x": 24.0, "y": 94.0,  "w": 34.0, "h": 15.0, "t": 2.00, "layer": "back"},
+    "wifi_bt":        {"x": 60.0, "y": 94.0,  "w": 16.0, "h": 15.0, "t": 2.00, "layer": "back"},
+    "audio_sensors":  {"x": 50.0, "y": 111.0, "w": 26.0, "h": 20.0, "t": 1.50, "layer": "back"},
+    "secure_nfc":     {"x": 50.0, "y": 133.0, "w": 26.0, "h": 22.0, "t": 1.20, "layer": "back"},
+    "camera_main":    {"x": 8.0,  "y": 157.0, "w": 12.0, "h": 11.0, "t": 6.50, "layer": "full"},
+    "camera_wide":    {"x": 22.0, "y": 157.0, "w": 12.0, "h": 11.0, "t": 6.00, "layer": "full"},
+    "camera_front":   {"x": 37.0, "y": 158.0, "w": 8.0,  "h": 8.0,  "t": 5.00, "layer": "full"},
+    "speaker_top":    {"x": 48.0, "y": 158.0, "w": 22.0, "h": 9.0,  "t": 3.50, "layer": "full"},
+    "usb_c":          {"x": 36.5, "y": 0.5,   "w": 9.0,  "h": 9.0,  "t": 3.30, "layer": "port"},
+    "speaker_bottom": {"x": 50.0, "y": 4.0,   "w": 22.0, "h": 6.5,  "t": 4.00, "layer": "full"},
+    "haptic":         {"x": 12.0, "y": 4.0,   "w": 20.0, "h": 6.5,  "t": 3.50, "layer": "full"}
+  },
+  "battery": {
+    "wh_per_l": 780, "g_per_wh": 3.3, "nominal_v": 3.87, "swelling_allowance_mm": 0.45,
+    "max_c_rate": 2.0, "usable_fraction": 0.95, "basis": "estimate"
+  },
+  "dies": {
+    "_note": "phone tier: same silicon as the package, almost all of it switched off. run_max is a cap the power controller enforces, not what the silicon could draw.",
+    "cpu":   {"name": "BriansRISCV-256",     "area_mm2": 855, "memory_gb": 64, "drive_tb": 4, "idle_mw": 180, "run_max_mw": 8000},
+    "arch":  {"name": "BriansArch",          "area_mm2": 858, "memory_gb": 64, "drive_tb": 4, "idle_mw": 150, "run_max_mw": 9000},
+    "agi":   {"name": "BriansAGIOptimizer",  "area_mm2": 858, "memory_gb": 64, "drive_tb": 4, "idle_mw": 200, "run_max_mw": 9000},
+    "super": {"name": "BriansSupercompute",  "area_mm2": 858, "memory_gb": 64, "drive_tb": 4, "idle_mw": 250, "run_max_mw": 10000}
+  },
+  "die_reticle_mm2": 858,
+  "memory": {"packages_per_die": 4, "gb_per_package": 16, "package_w_mm": 12.4, "package_h_mm": 14.0, "self_refresh_mw_per_package": 8, "basis": "estimate"},
+  "drive": {"active_mw": 4400, "sleep_mw": 3, "write_gb_s": 5.0, "read_gb_s": 6.0, "largest_shipping_small_tb": 2, "basis": "sourced"},
+  "l3": {"gib": 2.0, "slices": 128, "leak_mw_per_gib_hot": 900, "basis": "estimate"},
+  "modem": {"supply_v": 3.8, "sleep_ma": 2.6, "idle_ma": 35, "call_mw": 900, "data_mw": 1800, "basis": "sourced (sleep), estimate (rest)"},
+  "other": {"io_hub_sleep_mw": 6, "io_hub_run_mw": 250, "wifi_sleep_mw": 4, "wifi_run_mw": 350, "audio_mw": 120, "pmic_efficiency": 0.90, "basis": "estimate"},
+  "thermal": {"ambient_c": 25, "skin_limit_c": 43, "h_w_m2k": 10.0, "spread_efficiency": 0.85, "specific_heat_j_gk": 0.90, "governor_gain_w_per_k": 1.6, "basis": "estimate"},
+  "day": {
+    "_note": "hours of each use in a 24 h day; what is left is standby",
+    "screen_light": 4.0, "video": 1.0, "call": 0.5, "assistant": 0.5, "camera_or_game": 0.25
+  },
+  "mass_other_g": {"display_glass": 48, "back_cover": 24, "boards_and_chips": 46, "vapor_chamber": 14, "cameras_speakers_misc": 22}
+}

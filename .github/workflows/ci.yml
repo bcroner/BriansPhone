@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  software:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - if: runner.os == 'macOS'
+        run: brew install sdl2
+      - run: cmake -S . -B build && cmake --build build -j4
+      - run: ctest --test-dir build --output-on-failure
+      - run: ./build/briansphone --help
+      - name: Again with memory checks
+        if: runner.os == 'Linux'
+        run: cmake -S . -B check -DBPHONE_SANITIZE=ON && cmake --build check -j4 && ctest --test-dir check --output-on-failure
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/budget.py --check
+      - run: pip install cadquery && python3 cad/phone.py
+  boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++-riscv64-linux-gnu qemu-system-misc flex bison bc cpio libssl-dev libelf-dev
+      - run: linux/build.sh
+      - run: linux/boot.py --test
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-pictures
+          path: build/linux/*.ppm

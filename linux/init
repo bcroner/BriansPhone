@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# First program on the phone: set up the system folders, then keep the shell running.
+export PATH=/bin:/sbin HOME=/data/home SHELL=/bin/sh PS1='$ ' TERM=linux
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+[ -c /dev/null ] || mount -t devtmpfs dev /dev
+mkdir -p /dev/pts /dev/shm /tmp /data
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmp /tmp
+# A drive with a file system labelled for the phone's data, if there is one; memory otherwise.
+for d in /dev/nvme0n1p1 /dev/nvme0n1; do
+    [ -b $d ] && mount -t ext4 $d /data 2>/dev/null && break
+done
+mkdir -p "$HOME" && cd "$HOME"
+hostname briansphone
+echo "BriansPhone: $(uname -srm)"
+MODEM=
+for a in $(cat /proc/cmdline); do case $a in briansphone.modem=*) MODEM="--modem ${a#*=}";; esac; done
+while :; do
+    /bin/briansphone --panel --data /data/phone $MODEM
+    echo "The phone shell stopped; starting it again"
+    sleep 2
+done
